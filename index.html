@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Phương Thảo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .btn-cold {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: #3f51b5;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out, transform 0.1s ease-in-out;
+            box-shadow: 0 4px 15px rgba(63, 81, 181, 0.4);
+        }
+
+        .btn-cold:hover {
+            background-color: #303f9f;
+            transform: scale(1.05);
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            transition: color 0.5s ease-in-out;
+        }
+
+        .modal-content p {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 2rem;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        /* Màu sắc cho lời nhắn "lạnh lùng" và "ngọt ngào" */
+        .cold-message {
+            color: #d32f2f;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sweet-message {
+            color: #ff69b4; /* Màu hồng ngọt ngào */
+            font-family: 'Dancing Script', cursive; /* Font chữ viết tay lãng mạn */
+            font-weight: bold;
+            font-size: 2.5rem; /* Tăng kích thước font cho nổi bật */
+        }
+        
+        .sweet-message-p {
+            color: #e91e63; /* Màu hồng đậm hơn cho đoạn văn */
+        }
+
+        .modal-content .close-btn {
+            background-color: #e0e0e0;
+            color: #333;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .modal-content .close-btn:hover {
+            background-color: #bdbdbd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Gửi Phương Thảo ❤️</h1>
+        <p>
+            Đây là một tin nhắn nhỏ dành cho Phương Thảo. Nhấn vào nút bên dưới để xem nhé!
+        </p>
+        <button class="btn-cold" id="revealBtn">Nhấn vào đây</button>
+    </div>
+
+    <!-- The Modal -->
+    <div id="coldModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Gửi Phương Thảo</h2>
+            <p id="modalMessage">
+                Không có tin nhắn nào cả. Chỉ có sự thật là mình phải đi học bài và bạn cũng nên như vậy.
+            </p>
+            <button class="close-btn" id="closeBtn">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Lấy các phần tử từ DOM
+        const revealBtn = document.getElementById('revealBtn');
+        const coldModal = document.getElementById('coldModal');
+        const closeBtn = document.getElementById('closeBtn');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+
+        // Khi người dùng nhấn vào nút "Nhấn vào đây", hiển thị modal
+        revealBtn.onclick = function() {
+            // Hiển thị modal với lời nhắn "lạnh lùng" ban đầu
+            modalTitle.textContent = "Gửi Phương Thảo";
+            modalTitle.classList.add('cold-message');
+            modalMessage.textContent = "Không có tin nhắn nào cả. Chỉ có sự thật là mình phải đi học bài và bạn cũng nên như vậy.";
+            coldModal.style.display = 'flex';
+
+            // Sau 2 giây, thay đổi nội dung và phong cách
+            setTimeout(() => {
+                // Thay đổi font và màu sắc cho tiêu đề
+                modalTitle.classList.remove('cold-message');
+                modalTitle.classList.add('sweet-message');
+                modalTitle.textContent = "Nhưng mà đừng quên...";
+                
+                // Thay đổi nội dung và màu sắc cho đoạn văn
+                modalMessage.style.opacity = '0';
+                setTimeout(() => {
+                    modalMessage.textContent = "Chúc Phương Thảo một ngày thật vui vẻ và học hành thật tốt nhé! 😉";
+                    modalMessage.classList.add('sweet-message-p');
+                    modalMessage.style.opacity = '1';
+                }, 500);
+            }, 2000); // Đợi 2 giây trước khi thay đổi
+        }
+
+        // Khi người dùng nhấn vào nút "OK" trong modal, ẩn modal
+        closeBtn.onclick = function() {
+            coldModal.style.display = 'none';
+        }
+
+        // Khi người dùng nhấn ra ngoài modal, ẩn modal
+        window.onclick = function(event) {
+            if (event.target == coldModal) {
+                coldModal.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
